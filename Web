@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Online Store</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f5f5f5;
+}
+
+header{
+background:#111;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+margin:0;
+}
+
+.cart{
+cursor:pointer;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.product{
+background:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product img{
+width:100%;
+border-radius:10px;
+}
+
+button{
+background:black;
+color:white;
+border:none;
+padding:10px 15px;
+margin-top:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#444;
+}
+
+.cart-box{
+position:fixed;
+right:0;
+top:0;
+background:white;
+width:300px;
+height:100%;
+box-shadow:-5px 0 15px rgba(0,0,0,0.2);
+padding:20px;
+display:none;
+flex-direction:column;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.checkout{
+margin-top:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>My Store</h1>
+<div class="cart" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</div>
+</header>
+
+<div class="products">
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Product 1</h3>
+<p>$20</p>
+<button onclick="addToCart('Product 1',20)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Product 2</h3>
+<p>$30</p>
+<button onclick="addToCart('Product 2',30)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Product 3</h3>
+<p>$15</p>
+<button onclick="addToCart('Product 3',15)">Add to Cart</button>
+</div>
+
+</div>
+
+<div class="cart-box" id="cart">
+
+<h2>Your Cart</h2>
+
+<div id="cart-items"></div>
+
+<h3>Total: $<span id="total">0</span></h3>
+
+<div class="checkout">
+<button onclick="checkout()">Checkout</button>
+</div>
+
+</div>
+
+<script>
+
+let cart = [];
+
+function toggleCart(){
+let cartBox = document.getElementById("cart");
+cartBox.style.display = cartBox.style.display === "flex" ? "none" : "flex";
+}
+
+function addToCart(name, price){
+
+cart.push({name,price});
+
+updateCart();
+
+}
+
+function updateCart(){
+
+let items = document.getElementById("cart-items");
+let total = 0;
+
+items.innerHTML = "";
+
+cart.forEach(item=>{
+items.innerHTML += `
+<div class="cart-item">
+${item.name} - $${item.price}
+</div>
+`;
+
+total += item.price;
+
+});
+
+document.getElementById("total").innerText = total;
+document.getElementById("cart-count").innerText = cart.length;
+
+}
+
+function checkout(){
+
+alert("Connect Stripe or PayPal here to accept payments!");
+
+}
+
+</script>
+
+</body>
+</html>
